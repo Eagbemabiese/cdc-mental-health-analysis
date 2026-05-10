@@ -4,11 +4,13 @@ import seaborn as sns
 import psycopg2
 
 # Connect to PostgreSQL
+import os
+
 conn = psycopg2.connect(
     host="localhost",
     database="cdc_health",
     user="postgres",
-    password="Kwame17152"  # your actual password
+    password=os.environ.get("DB_PASSWORD")
 )
 
 # Pull social determinants by state
