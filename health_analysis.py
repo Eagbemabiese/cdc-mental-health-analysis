@@ -1,3 +1,4 @@
+from sqlalchemy import create_engine
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -6,12 +7,9 @@ import psycopg2
 # Connect to PostgreSQL
 import os
 
-conn = psycopg2.connect(
-    host="localhost",
-    database="cdc_health",
-    user="postgres",
-    password=os.environ.get("DB_PASSWORD")
-)
+password = os.environ.get("DB_PASSWORD")
+engine = create_engine(f"postgresql+psycopg2://postgres:{password}@localhost/cdc_health")
+conn = engine.connect()
 
 # Pull social determinants by state
 query = """
